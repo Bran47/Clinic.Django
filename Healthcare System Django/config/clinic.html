@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clinic Appointment System</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        .nav { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc; }
+        .nav a { margin-right: 1rem; text-decoration: none; }
+        .messages { color: green; list-style: none; padding: 0; }
+        .error { color: red; }
+        .slot-list { list-style: none; padding: 0; }
+        .slot-list li { margin: 0.5rem 0; padding: 0.5rem; border: 1px solid #eee; }
+        .btn { padding: 0.3rem 1rem; background: #007bff; color: white; text-decoration: none; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="{% url 'doctor_list' %}">Home</a>
+        {% if user.is_authenticated %}
+            <span>Welcome, {{ user.username }}</span>
+            <a href="/admin/logout/">Logout</a>
+        {% else %}
+            <a href="/admin/login/">Doctor/Admin Login</a>
+        {% endif %}
+    </div>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>
