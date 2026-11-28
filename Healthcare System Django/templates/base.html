@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Healthcare System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #172033; }
+        nav { display: flex; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #ddd; }
+        nav a { color: #0b67b2; text-decoration: none; }
+        form { display: grid; gap: 12px; max-width: 420px; margin-top: 20px; }
+        input { width: 100%; box-sizing: border-box; padding: 9px; }
+        button { width: fit-content; padding: 9px 16px; background: #0b67b2; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+        .errors { color: #b00020; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated %}
+            <span>Signed in as {{ user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        <a href="{% url 'admin:index' %}">Admin</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

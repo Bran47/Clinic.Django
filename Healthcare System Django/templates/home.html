@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Healthcare System</h1>
+{% if user.is_authenticated %}
+    <p>Welcome, {{ user.username }}.</p>
+{% else %}
+    <p>Choose <a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Register</a> to continue.</p>
+{% endif %}
+{% endblock %}
